@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GET RICH IN A WEEK*</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#14110f;
+    --caution:#f4c20d;
+    --alarm:#ff3864;
+    --paper:#d8d2c4;
+    --ink:#1c1a17;
+    --ghost:#8a8478;
+    --mint:#39ff88;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--void);
+    color:var(--paper);
+    font-family:'Space Mono', monospace;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+  }
+  .stripe{
+    background:repeating-linear-gradient(45deg, var(--caution) 0 14px, var(--ink) 14px 28px);
+    height:14px;
+    width:100%;
+    flex-shrink:0;
+  }
+  .ticker-wrap{
+    background:var(--ink);
+    border-top:2px solid var(--alarm);
+    border-bottom:2px solid var(--alarm);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:8px 0;
+    flex-shrink:0;
+  }
+  .ticker{
+    display:inline-block;
+    padding-left:100%;
+    animation:scrollLeft 22s linear infinite;
+    font-size:12px;
+    letter-spacing:0.5px;
+    color:var(--caution);
+  }
+  @keyframes scrollLeft{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+  }
+  main{
+    flex:1;
+    max-width:560px;
+    width:100%;
+    margin:0 auto;
+    padding:28px 20px 60px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .stamp{
+    background:var(--alarm);
+    color:var(--void);
+    font-family:'Anton', sans-serif;
+    font-size:13px;
+    letter-spacing:1px;
+    padding:5px 14px;
+    transform:rotate(-6deg);
+    box-shadow:3px 3px 0 var(--ink);
+    margin-bottom:18px;
+    border:2px dashed var(--void);
+  }
+  h1{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(38px, 11vw, 58px);
+    line-height:1;
+    color:var(--caution);
+    letter-spacing:1px;
+    text-shadow:3px 3px 0 var(--alarm);
+  }
+  .disclaimer{
+    font-size:11px;
+    color:var(--ghost);
+    margin-top:14px;
+    max-width:380px;
+    line-height:1.5;
+  }
+  .generate-btn{
+    margin-top:30px;
+    background:var(--caution);
+    color:var(--void);
+    border:3px solid var(--void);
+    font-family:'Anton', sans-serif;
+    font-size:20px;
+    letter-spacing:1px;
+    padding:16px 28px;
+    cursor:pointer;
+    box-shadow:5px 5px 0 var(--alarm);
+    transition:transform .08s ease;
+  }
+  .generate-btn:active{
+    transform:translate(3px,3px);
+    box-shadow:2px 2px 0 var(--alarm);
+  }
+  .card{
+    margin-top:34px;
+    width:100%;
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:2px;
+    padding:24px 20px;
+    text-align:left;
+    position:relative;
+    box-shadow:6px 6px 0 rgba(255,56,100,0.4);
+    display:none;
+    clip-path: polygon(0% 2%, 3% 0%, 97% 1%, 100% 3%, 99% 97%, 96% 100%, 2% 99%, 0% 96%);
+  }
+  .card.show{display:block; animation:dropIn .35s ease;}
+  @keyframes dropIn{
+    from{opacity:0; transform:translateY(-14px) rotate(-1deg);}
+    to{opacity:1; transform:translateY(0) rotate(0);}
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:1px;
+    color:var(--alarm);
+    font-weight:700;
+  }
+  .scheme-name{
+    font-family:'Anton', sans-serif;
+    font-size:28px;
+    line-height:1.1;
+    margin:6px 0 10px;
+  }
+  .pitch{
+    font-size:13px;
+    line-height:1.6;
+    margin-bottom:18px;
+  }
+  .gauge-block{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .gauge{
+    position:relative;
+    width:120px;
+    height:62px;
+    overflow:hidden;
+  }
+  .gauge-bg{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background:conic-gradient(var(--alarm) 0deg 60deg, var(--caution) 60deg 120deg, var(--mint) 120deg 180deg, transparent 180deg 360deg);
+    position:absolute;
+    top:0;
+  }
+  .gauge-mask{
+    position:absolute;
+    top:0; left:0;
+    width:120px; height:62px;
+    overflow:hidden;
+  }
+  .needle{
+    position:absolute;
+    bottom:0;
+    left:60px;
+    width:3px;
+    height:54px;
+    background:var(--ink);
+    transform-origin:bottom center;
+    transform:rotate(-90deg);
+    transition:transform 1.1s cubic-bezier(.2,1.6,.3,1);
+  }
+  .needle::after{
+    content:'';
+    position:absolute;
+    bottom:-5px; left:-4px;
+    width:11px; height:11px;
+    background:var(--ink);
+    border-radius:50%;
+  }
+  .verdict{
+    flex:1;
+    min-width:140px;
+  }
+  .verdict-pct{
+    font-family:'Anton', sans-serif;
+    font-size:26px;
+  }
+  .verdict-label{
+    font-size:11px;
+    color:var(--alarm);
+    font-weight:700;
+    letter-spacing:0.5px;
+  }
+  .actions{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .actions button{
+    flex:1;
+    min-width:130px;
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:0.5px;
+    padding:10px 12px;
+    border:2px solid var(--ink);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .actions button:hover{background:var(--ink); color:var(--paper);}
+  .copy-msg{
+    font-size:11px;
+    color:var(--mint);
+    margin-top:8px;
+    min-height:14px;
+  }
+  .tipjar{
+    margin-top:50px;
+    border-top:2px dashed var(--ghost);
+    padding-top:24px;
+    width:100%;
+  }
+  .tipjar h2{
+    font-family:'Anton', sans-serif;
+    font-size:20px;
+    color:var(--alarm);
+    letter-spacing:0.5px;
+  }
+  .tipjar p{
+    font-size:12px;
+    color:var(--ghost);
+    margin-top:8px;
+    line-height:1.6;
+  }
+  .wallet-box{
+    margin-top:14px;
+    background:var(--ink);
+    border:2px solid var(--caution);
+    padding:12px;
+    font-size:11px;
+    word-break:break-all;
+    color:var(--caution);
+    cursor:pointer;
+  }
+  .wallet-box span{display:block; color:var(--ghost); font-size:10px; margin-bottom:4px;}
+  footer{
+    text-align:center;
+    font-size:10px;
+    color:var(--ghost);
+    padding:16px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+<div class="ticker-wrap">
+  <div class="ticker">★ NOT FINANCIAL ADVICE ★ NOT LEGAL ADVICE ★ BARELY ADVICE AT ALL ★ RESULTS MAY VARY FROM "NOTHING" TO "WORSE THAN NOTHING" ★ AS SEEN ON A LAPTOP, PROBABLY ★</div>
+</div>
+
+<main>
+  <div class="stamp">LIMITED TIME OFFER*</div>
+  <h1>GET RICH<br>IN A WEEK*</h1>
+  <p class="disclaimer">*Results not typical. Or possible. Or legal in several states, provinces, and one small island nation. Click below to generate a completely legitimate business opportunity.</p>
+
+  <button class="generate-btn" id="genBtn">GENERATE MY SCHEME</button>
+
+  <div class="card" id="card">
+    <div class="eyebrow">YOUR PERSONALIZED OPPORTUNITY</div>
+    <div class="scheme-name" id="schemeName">—</div>
+    <div class="pitch" id="schemePitch">—</div>
+
+    <div class="gauge-block">
+      <div class="gauge">
+        <div class="gauge-bg"></div>
+        <div class="gauge-mask">
+          <div class="needle" id="needle"></div>
+        </div>
+      </div>
+      <div class="verdict">
+        <div class="verdict-pct" id="verdictPct">0%</div>
+        <div class="verdict-label" id="verdictLabel">LEGITIMACY SCORE</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="shareBtn">SHARE THIS SCAM</button>
+      <button id="genBtn2">ANOTHER ONE</button>
+    </div>
+    <div class="copy-msg" id="copyMsg"></div>
+  </div>
+
+  <div class="tipjar">
+    <h2>FUND MY ACTUAL PLAN</h2>
+    <p>The scheme generator is a joke. This wallet is not. If this made you laugh, throw a few bucks at the guy who built it instead of his fictional pigeon-racing pyramid.</p>
+    <div class="wallet-box" id="walletBox" title="Click to copy">
+      <span>USDT (TRC-20) — tap to copy</span>
+      TA5MyyQstZBjQmgW1veUCY45enoygVke8s
+    </div>
+  </div>
+</main>
+
+<div class="ticker-wrap">
+  <div class="ticker">★ "I LOST MY SAVINGS AND ALL I GOT WAS THIS WEBSITE" — SATISFIED CUSTOMER ★ TERMS AND CONDITIONS: THERE ARE NONE ★ THIS IS A JOKE, PLEASE DON'T SUE ANYONE ★</div>
+</div>
+<div class="stripe"></div>
+<footer>built by a guy in Syria who is, statistically, more legitimate than this generator</footer>
+
+<script>
+const schemes = [
+  {name:"Pigeon Racing NFT League", pitch:"Mint a JPEG of a pigeon. The pigeon does not exist. Neither will your returns."},
+  {name:"Quantum Multi-Level Skincare", pitch:"Each serum bottle contains 1% retinol and 99% recruitment pressure on your aunt."},
+  {name:"Subscription-Based Vending Machines", pitch:"Pay $49/mo to 'own' a vending machine you will never see, in a mall that may not exist."},
+  {name:"Decentralized Mattress Flipping", pitch:"Buy mattresses. Flip them. Sell the flipping rights to other people. Nobody flips a single mattress."},
+  {name:"AI-Powered Astrology SaaS", pitch:"We fed your birth chart into a spreadsheet that says 'invest more' every single time."},
+  {name:"Affiliate Cult for Protein Powder", pitch:"Level 1: drink shakes. Level 7: you're hosting 'mindset retreats' in a rented Airbnb."},
+  {name:"Crypto Timeshare in the Metaverse", pitch:"A beachfront property that is a PNG file. The beach is also a PNG file."},
+  {name:"Influencer Dropshipping Empire", pitch:"Sell phone cases you've never held, shipped from a warehouse that may be a rumor."},
+  {name:"Blockchain Lemonade Stand Franchise", pitch:"$8,000 buy-in. Lemonade not included. Blockchain also not included, if we're honest."},
+  {name:"Wholesale Artisanal Ice Cubes", pitch:"Hand-carved ice, for people who hate money and love being cold."},
+  {name:"Off-Grid Vending Machine Cartel", pitch:"Solar-powered machines that sell exclusively to other vending machines. Self-sustaining. Self-deluding."},
+  {name:"Print-on-Demand Inspirational Bricks", pitch:"A brick with 'HUSTLE' printed on it. $34.99. Free shipping if you carry it yourself."},
+];
+
+let lastLegit = null;
+
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+function legitVerdict(pct){
+  if(pct <= 20) return "DEFINITELY ILLEGAL";
+  if(pct <= 50) return "PONZI-ADJACENT";
+  if(pct <= 80) return "SUSPICIOUSLY PLAUSIBLE";
+  if(pct < 100) return "ALMOST A REAL BUSINESS";
+  return "CALL THE SEC IMMEDIATELY";
+}
+
+function generate(){
+  const s = rand(schemes);
+  const pct = Math.floor(Math.random()*101);
+  document.getElementById('schemeName').textContent = s.name;
+  document.getElementById('schemePitch').textContent = s.pitch;
+  document.getElementById('verdictPct').textContent = pct + "%";
+  document.getElementById('verdictLabel').textContent = legitVerdict(pct);
+  document.getElementById('copyMsg').textContent = "";
+
+  // needle: 0% = -90deg (far left/red), 100% = 90deg (far right/green)
+  const angle = -90 + (pct/100)*180;
+  const needle = document.getElementById('needle');
+  needle.style.transform = `rotate(${angle}deg)`;
+
+  const card = document.getElementById('card');
+  card.classList.add('show');
+
+  window.__lastScheme = s;
+  window.__lastPct = pct;
+}
+
+document.getElementById('genBtn').addEventListener('click', generate);
+document.getElementById('genBtn2').addEventListener('click', generate);
+
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const s = window.__lastScheme;
+  const pct = window.__lastPct;
+  if(!s) return;
+  const text = `I just generated my get-rich-quick scheme: "${s.name}" — ${s.pitch} (Legitimacy Score: ${pct}%, verdict: ${legitVerdict(pct)}). Go ruin your own financial future:`;
+  if(navigator.share){
+    try{ await navigator.share({text}); }catch(e){}
+  } else {
+    try{
+      await navigator.clipboard.writeText(text);
+      document.getElementById('copyMsg').textContent = "Copied! Go ruin a friendship.";
+    }catch(e){
+      document.getElementById('copyMsg').textContent = text;
+    }
+  }
+});
+
+document.getElementById('walletBox').addEventListener('click', async () => {
+  const box = document.getElementById('walletBox');
+  const addr = box.textContent.replace(box.querySelector('span').textContent, '').trim();
+  try{
+    await navigator.clipboard.writeText(addr);
+    box.style.borderColor = "#39ff88";
+    setTimeout(()=>{ box.style.borderColor = "#f4c20d"; }, 800);
+  }catch(e){}
+});
+</script>
+</body>
+</html>
